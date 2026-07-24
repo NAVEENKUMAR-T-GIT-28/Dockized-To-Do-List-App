@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Containerized ToDo</title>
+  <meta name="description" content="A simple, fast, and efficient containerized to-do application built with Node.js, Express, and Docker.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="logo-icon">✓</div>
+      <div>
+        <h1 class="logo-text">Containerized ToDo</h1>
+        <p class="logo-sub">Simple. Fast. Efficient.</p>
+      </div>
+    </div>
+    <div class="nav-center">
+      <span class="date-display" id="currentDate"></span>
+    </div>
+    <div class="nav-right">
+      <span>Dark Mode</span>
+      <label class="toggle">
+        <input type="checkbox" id="darkToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Sidebar Stats -->
+    <aside class="sidebar">
+      <div class="stat-card stat-total">
+        <div class="stat-icon blue">📋</div>
+        <span class="stat-label">Total Tasks</span>
+        <span class="stat-value" id="totalCount">0</span>
+      </div>
+      <div class="stat-card stat-completed">
+        <div class="stat-icon green">✅</div>
+        <span class="stat-label">Completed</span>
+        <span class="stat-value" id="completedCount">0</span>
+      </div>
+      <div class="stat-card stat-pending">
+        <div class="stat-icon orange">⏳</div>
+        <span class="stat-label">Pending</span>
+        <span class="stat-value" id="pendingCount">0</span>
+      </div>
+      <div class="stat-card stat-percent">
+        <span class="stat-label">Completion</span>
+        <span class="stat-value percent" id="percentValue">0%</span>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="stat-sub" id="progressText">0 of 0 tasks completed</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <section class="main-content">
+      <div class="content-header">
+        <div>
+          <h2>My Tasks</h2>
+          <p class="subtitle">Stay organized and get things done!</p>
+        </div>
+        <button class="add-btn" id="addBtn">+ Add Task</button>
+      </div>
+
+      <!-- Add Task Input (hidden by default) -->
+      <div class="add-task-row hidden" id="addTaskRow">
+        <input type="text" id="taskInput" placeholder="What needs to be done?" maxlength="100">
+        <button class="save-btn" id="saveBtn">Save</button>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search tasks...">
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+      </div>
+
+      <!-- Task List -->
+      <div class="task-list" id="taskList">
+        <!-- Tasks rendered by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <p>No tasks found. Add one to get started!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    Built with ❤️ using Node.js, Express, and Docker
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

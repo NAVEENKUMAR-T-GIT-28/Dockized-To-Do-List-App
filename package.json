@@ -1,0 +1,13 @@
+{
+  "name": "todo-docker-app",
+  "version": "1.0.0",
+  "description": "Containerized To-Do Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
